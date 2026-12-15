@@ -10,8 +10,8 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1000px;margin:auto;padding:22px 16px 48px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--primary)}h1{font-size:clamp(25px,5vw,36px);line-height:1.1;margin:5px 0}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:12px;background:var(--card)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:13px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em}.stat strong{font-size:25px;font-variant-numeric:tabular-nums}
-.card{padding:18px;margin-bottom:14px}.toolbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field select,.answer-input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:13px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em}.stat strong{font-size:25px;font-variant-numeric:tabular-nums}
+.card{padding:18px;margin-bottom:14px}.extras summary{font-weight:800;color:var(--primary);cursor:pointer;list-style:none}.extras summary::-webkit-details-marker{display:none}.extras summary:after{content:"＋";float:right}.extras[open] summary:after{content:"−"}.review-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.toolbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field select,.answer-input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .modebar{display:flex;gap:8px;overflow:auto;margin:16px 0}.mode{flex:1;min-width:130px;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--card);font-weight:750;color:var(--ink)}.mode.active{background:var(--soft);border-color:var(--primary);color:var(--primary)}
 .game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--primary)}.round{font-size:12px;color:var(--muted)}
 .ticket{background:linear-gradient(130deg,#14284d,#24558b);color:white;border-radius:16px;padding:20px;position:relative;overflow:hidden}.ticket:after{content:"";position:absolute;width:180px;height:180px;border:25px solid #ffffff12;border-radius:50%;right:-65px;top:-90px}.ticket-top,.ticket-row{display:flex;justify-content:space-between;gap:12px;position:relative;z-index:1}.ticket-label{font-size:10px;letter-spacing:.14em;color:#c3d5ef}.airport-code{font-size:42px;line-height:1.1;font-weight:850;letter-spacing:2px}.ticket-city{font-size:12px}.plane{align-self:center;font-size:25px;color:#d5e7ff}.ticket-divider{border-top:1px dashed #ffffff70;margin:16px 0;position:relative;z-index:1}.flight{font-size:21px;font-weight:800}.ticket-foot{font-size:11px;color:#c3d5ef}
@@ -26,17 +26,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 <body>
 <div class="app">
 <header><div><div class="brand">AVIATION KNOWLEDGE TRAINER</div><h1>IATA Code Master ✈</h1><div class="sub">Learn airport and airline codes, one flight at a time.</div></div><span class="pill">∞ Endless practice</span></header>
-<section class="stats">
- <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
- <div class="stat"><small>CURRENT STREAK 🔥</small><strong id="streak">0</strong></div>
- <div class="stat"><small>ACCURACY</small><strong id="accuracy">—</strong></div>
- <div class="stat"><small>QUESTIONS</small><strong id="answered">0</strong></div>
-</section>
-<section class="card toolbar">
- <div class="field"><label for="region">REGION</label><select id="region"><option>All regions</option><option>East Asia</option><option>Southeast Asia</option><option>South Asia</option><option>Middle East</option><option>Europe</option><option>North America</option><option>Oceania</option><option>Africa</option></select></div>
- <div class="field"><label for="category">PRACTICE</label><select id="category"><option value="both">Airports + airlines</option><option value="airports">Airports only</option><option value="airlines">Airlines only</option></select></div>
- <div class="field"><label for="level">DIFFICULTY</label><select id="level"><option value="mixed">Mixed</option><option value="easy">Major hubs</option><option value="all">Full database</option></select></div>
-</section>
+<details class="card extras">
+ <summary>Progress, filters & review</summary>
+ <section class="stats">
+  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+  <div class="stat"><small>CURRENT STREAK 🔥</small><strong id="streak">0</strong></div>
+  <div class="stat"><small>ACCURACY</small><strong id="accuracy">—</strong></div>
+  <div class="stat"><small>QUESTIONS</small><strong id="answered">0</strong></div>
+ </section>
+ <section class="toolbar">
+  <div class="field"><label for="region">REGION</label><select id="region"><option>All regions</option><option>East Asia</option><option>Southeast Asia</option><option>South Asia</option><option>Middle East</option><option>Europe</option><option>North America</option><option>Oceania</option><option>Africa</option></select></div>
+  <div class="field"><label for="category">PRACTICE</label><select id="category"><option value="both">Airports + airlines</option><option value="airports">Airports only</option><option value="airlines">Airlines only</option></select></div>
+  <div class="field"><label for="level">DIFFICULTY</label><select id="level"><option value="mixed">Mixed</option><option value="easy">Major hubs</option><option value="all">Full database</option></select></div>
+ </section>
+ <section class="review-section">
+  <div class="game-head"><div><div class="eyebrow">LEARNING CENTRE</div><strong>Review your mistakes</strong></div><button class="secondary" id="clearMistakes">Clear list</button></div>
+  <div class="sub" style="margin-bottom:10px">Incorrect answers are saved on this device so you can revisit them later.</div>
+  <div id="mistakes" class="review-list"><div class="empty">No mistakes yet. Start practising!</div></div>
+ </section>
+</details>
 <nav class="modebar">
  <button class="mode active" data-mode="boarding">🎫 Boarding Pass</button>
  <button class="mode" data-mode="speed">⚡ Speed Match</button>
@@ -46,11 +54,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
  <div class="game-head"><span class="eyebrow" id="modeTitle">BOARDING PASS DECODER</span><span class="round" id="round">ROUND 1</span></div>
  <div id="gameContent"></div>
 </main>
-<section class="card">
- <div class="game-head"><div><div class="eyebrow">LEARNING CENTRE</div><strong>Review your mistakes</strong></div><button class="secondary" id="clearMistakes">Clear list</button></div>
- <div class="sub" style="margin-bottom:10px">Incorrect answers are saved on this device so you can revisit them later.</div>
- <div id="mistakes" class="review-list"><div class="empty">No mistakes yet. Start practising!</div></div>
-</section>
 <footer>Progress is saved locally in your browser · No account required</footer>
 </div>
 <script>
@@ -93,7 +96,7 @@ function feedback(ok,answer){let f=document.createElement('div');f.className='fe
 function advanceButton(){let b=document.createElement('button');b.className='primary full';b.textContent='Next question →';b.onclick=next;return b}
 function boarding(){
 $('modeTitle').textContent='BOARDING PASS DECODER';let a=current.type==='airport'?current.data:pickAirport(),l=current.type==='airline'?current.data:pickAirline();if(!a||!l)return;
-let c=$('gameContent');c.innerHTML=`<div class="ticket"><div class="ticket-top"><span class="ticket-label">INTERNATIONAL BOARDING PASS</span><b>✈</b></div><div class="ticket-row" style="margin-top:23px"><div><div class="ticket-label">FROM</div><div class="airport-code">NRT</div><div class="ticket-city">TOKYO · JAPAN</div></div><div class="plane">✈ ───</div><div style="text-align:right"><div class="ticket-label">TO</div><div class="airport-code">${a[0]}</div><div class="ticket-city">${a[2].toUpperCase()}</div></div></div><div class="ticket-divider"></div><div class="ticket-row"><div><div class="ticket-label">AIRLINE / FLIGHT</div><div class="flight">${l[0]} ${Math.floor(100+Math.random()*8900)}</div><div class="ticket-foot">${l[1]}</div></div><div style="text-align:right"><div class="ticket-label">ROUTE</div><b>NRT → ${a[0]}</b><div class="ticket-foot">GATE INTERNATIONAL</div></div></div></div><div id="bpQuestion" class="prompt"></div><div id="bpChoices"></div><div id="bpFeedback"></div><div id="bpNext"></div>`;
+let c=$('gameContent');c.innerHTML=`<div class="ticket"><div class="ticket-top"><span class="ticket-label">INTERNATIONAL BOARDING PASS</span><b>✈</b></div><div class="ticket-row" style="margin-top:23px"><div><div class="ticket-label">FROM</div><div class="airport-code">NRT</div></div><div class="plane">✈ ───</div><div style="text-align:right"><div class="ticket-label">TO</div><div class="airport-code">${a[0]}</div></div></div><div class="ticket-divider"></div><div class="ticket-row"><div><div class="ticket-label">AIRLINE / FLIGHT</div><div class="flight">${l[0]} ${Math.floor(100+Math.random()*8900)}</div></div><div style="text-align:right"><div class="ticket-label">ROUTE</div><b>NRT → ${a[0]}</b><div class="ticket-foot">GATE INTERNATIONAL</div></div></div></div><div id="bpQuestion" class="prompt"></div><div id="bpChoices"></div><div id="bpFeedback"></div><div id="bpNext"></div>`;
 let steps=[{q:'Which airline uses the designator '+l[0]+'?',ans:l[1],opts:AIRLINES.map(x=>x[1])},{q:'What is the full airport name for '+a[0]+'?',ans:a[1],opts:AIRPORTS.map(x=>x[1])},{q:'Which city does '+a[0]+' serve?',ans:a[2],opts:AIRPORTS.map(x=>x[2])},{q:'Which country is '+a[0]+' in?',ans:a[3],opts:AIRPORTS.map(x=>x[3])}];let i=0;
 function ask(){locked=false;$('bpQuestion').textContent=(i+1)+' / 4 · '+steps[i].q;$('bpChoices').innerHTML='';$('bpFeedback').innerHTML='';$('bpNext').innerHTML='';$('bpChoices').appendChild(choiceButtons(choices(steps[i].ans,steps[i].opts),steps[i].ans,ok=>{record(ok,{type:i===0?'airline':'airport',data:i===0?l:a});$('bpFeedback').appendChild(feedback(ok,steps[i].ans));let b=document.createElement('button');b.className='primary full';b.textContent=i===3?'New boarding pass →':'Next part →';b.onclick=()=>{if(i===3)next();else{i++;ask()}};$('bpNext').appendChild(b)}))}
 ask()
