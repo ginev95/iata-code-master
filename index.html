@@ -20,41 +20,48 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .code-display{text-align:center;padding:24px 8px}.big-code{font-size:clamp(44px,12vw,68px);font-weight:900;letter-spacing:.12em;line-height:1.2}.muted{color:var(--muted)}.timer{font-size:21px;font-weight:850}.timerbar{height:7px;background:#e9eaf2;border-radius:10px;overflow:hidden;margin:8px 0 15px}.timerbar span{display:block;height:100%;background:var(--primary);width:100%;transition:width .3s}
 .answer-input{text-align:center;font-size:25px;font-weight:850;letter-spacing:.2em;text-transform:uppercase;padding:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.review-list{display:grid;gap:8px}.review-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.review-item:last-child{border:0}.empty{color:var(--muted);font-size:13px;padding:12px 0}.hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+.screen.hidden{display:none!important}.home-title{margin:8px 0 5px}.home-intro{margin-bottom:18px}.modebar{display:grid;grid-template-columns:1fr;gap:11px;margin:18px 0}.mode{display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0;padding:17px 16px;border-radius:15px;font-size:16px}.mode:after{content:"›";font-size:25px;font-weight:400;color:var(--muted)}.mode.active{background:var(--card);border-color:var(--line);color:var(--ink)}.mode small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}.home-panel{padding:20px}.home-section-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}.back-row{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.back-button{border:1px solid var(--line);background:var(--card);color:var(--primary);border-radius:11px;padding:9px 13px;font-weight:800}.game-screen .card{margin-bottom:10px}.game-screen .app-game{padding-bottom:20px}.game-screen .primary.full{position:sticky;bottom:8px;z-index:3;box-shadow:0 4px 16px #15234a22}.game-screen .choices{gap:8px}.game-screen .choice{padding:11px;min-height:46px}.game-screen .code-display{padding:16px 8px}.game-screen .prompt{margin:12px 0 9px}
 @media(max-width:650px){.app{padding:17px 12px 35px}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar .field:first-child{grid-column:1/-1}.card{padding:15px}.choices{grid-template-columns:1fr}.ticket{padding:16px}.airport-code{font-size:36px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1>IATA Code Master ✈</h1></header>
-<details class="card extras">
- <summary>Progress, filters & review</summary>
- <section class="stats">
-  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
-  <div class="stat"><small>CURRENT STREAK 🔥</small><strong id="streak">0</strong></div>
-  <div class="stat"><small>ACCURACY</small><strong id="accuracy">—</strong></div>
-  <div class="stat"><small>QUESTIONS</small><strong id="answered">0</strong></div>
- </section>
- <section class="toolbar">
-  <div class="field"><label for="region">REGION</label><select id="region"><option>All regions</option><option>East Asia</option><option>Southeast Asia</option><option>South Asia</option><option>Middle East</option><option>Europe</option><option>North America</option><option>Oceania</option><option>Africa</option></select></div>
-  <div class="field"><label for="category">PRACTICE</label><select id="category"><option value="both">Airports + airlines</option><option value="airports">Airports only</option><option value="airlines">Airlines only</option></select></div>
-  <div class="field"><label for="level">DIFFICULTY</label><select id="level"><option value="mixed">Mixed</option><option value="easy">Major hubs</option><option value="all">Full database</option></select></div>
- </section>
- <section class="review-section">
-  <div class="game-head"><div><div class="eyebrow">LEARNING CENTRE</div><strong>Review your mistakes</strong></div><button class="secondary" id="clearMistakes">Clear list</button></div>
-  <div class="sub" style="margin-bottom:10px">Incorrect answers are saved on this device so you can revisit them later.</div>
-  <div id="mistakes" class="review-list"><div class="empty">No mistakes yet. Start practising!</div></div>
- </section>
-</details>
-<nav class="modebar">
- <button class="mode active" data-mode="boarding">🎫 Boarding Pass</button>
- <button class="mode" data-mode="speed">⚡ Speed Match</button>
- <button class="mode" data-mode="reverse">⌨️ Reverse Lookup</button>
-</nav>
-<main class="card" id="game">
- <div class="game-head"><span class="eyebrow" id="modeTitle">BOARDING PASS DECODER</span><span class="round" id="round">ROUND 1</span></div>
- <div id="gameContent"></div>
-</main>
-<footer>Progress is saved locally in your browser · No account required</footer>
+<header><div><div class="brand">AVIATION KNOWLEDGE TRAINER</div><h1>IATA Code Master ✈</h1><div class="sub">Learn airport and airline codes, one flight at a time.</div></div><span class="pill">∞ Endless practice</span></header>
+<section id="homeScreen" class="screen">
+ <details class="card extras">
+  <summary>Progress, filters & review</summary>
+  <section class="stats">
+   <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+   <div class="stat"><small>CURRENT STREAK 🔥</small><strong id="streak">0</strong></div>
+   <div class="stat"><small>ACCURACY</small><strong id="accuracy">—</strong></div>
+   <div class="stat"><small>QUESTIONS</small><strong id="answered">0</strong></div>
+  </section>
+  <section class="toolbar">
+   <div class="field"><label for="region">REGION</label><select id="region"><option>All regions</option><option>East Asia</option><option>Southeast Asia</option><option>South Asia</option><option>Middle East</option><option>Europe</option><option>North America</option><option>Oceania</option><option>Africa</option></select></div>
+   <div class="field"><label for="category">PRACTICE</label><select id="category"><option value="both">Airports + airlines</option><option value="airports">Airports only</option><option value="airlines">Airlines only</option></select></div>
+   <div class="field"><label for="level">DIFFICULTY</label><select id="level"><option value="mixed">Mixed</option><option value="easy">Major hubs</option><option value="all">Full database</option></select></div>
+  </section>
+  <section class="review-section">
+   <div class="game-head"><div><div class="eyebrow">LEARNING CENTRE</div><strong>Review your mistakes</strong></div><button class="secondary" id="clearMistakes">Clear list</button></div>
+   <div class="sub" style="margin-bottom:10px">Incorrect answers are saved on this device so you can revisit them later.</div>
+   <div id="mistakes" class="review-list"><div class="empty">No mistakes yet. Start practising!</div></div>
+  </section>
+ </details>
+ <div class="home-intro"><div class="eyebrow">YOUR TRAINING HUB</div><h2 class="home-title">Choose your game</h2><div class="sub">Pick a challenge to start practising.</div></div>
+ <nav class="modebar" aria-label="Choose a game">
+  <button class="mode" data-mode="boarding"><span>🎫 Boarding Pass Decoder<small>Decode airline and airport codes</small></span></button>
+  <button class="mode" data-mode="speed"><span>⚡ Speed Match<small>Identify as many codes as you can in 30 seconds</small></span></button>
+  <button class="mode" data-mode="reverse"><span>⌨️ Reverse Lookup<small>Recall the code from a name or city</small></span></button>
+ </nav>
+ <footer>Progress is saved locally in your browser · No account required</footer>
+</section>
+<section id="gameScreen" class="screen game-screen hidden">
+ <div class="back-row"><button class="back-button" id="backHome">← Home</button><div><div class="eyebrow">NOW PLAYING</div><div class="sub" id="activeGameName">Boarding Pass Decoder</div></div></div>
+ <main class="card app-game" id="game">
+  <div class="game-head"><span class="eyebrow" id="modeTitle">BOARDING PASS DECODER</span><span class="round" id="round">ROUND 1</span></div>
+  <div id="gameContent"></div>
+ </main>
+</section>
 </div>
 <script>
 const AIRPORTS = [
@@ -88,7 +95,8 @@ function stats(){$('score').textContent=score;$('streak').textContent=streak;$('
 function pool(){let r=$('region').value,c=$('category').value,l=$('level').value;let a=c==='airlines'?[]:AIRPORTS.filter(x=>(r==='All regions'||x[4]===r)&&(l!=='easy'||x[5]));let b=c==='airports'?[]:AIRLINES.filter(x=>(r==='All regions'||x[3]===r)&&(l!=='easy'||x[4]));return [...a.map(data=>({type:'airport',data})),...b.map(data=>({type:'airline',data}))]}
 function pick(){let p=pool();if(!p.length){$('gameContent').innerHTML='<p class="empty">No entries in this filter. Choose another region or category.</p>';return null}return p[Math.floor(Math.random()*p.length)]}
 function record(ok,item){answered++;if(ok){correct++;score+=10+Math.min(streak,10);streak++}else{streak=0;wrong.unshift({type:item.type,data:item.data});wrong=wrong.slice(0,100)}save();stats();renderMistakes()}
-function setMode(m){mode=m;clearInterval(timer);document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));round=0;next()}
+function setMode(m){mode=m;clearInterval(timer);$('homeScreen').classList.add('hidden');$('gameScreen').classList.remove('hidden');$('activeGameName').textContent=m==='boarding'?'Boarding Pass Decoder':m==='speed'?'Speed Match':'Reverse Lookup';round=0;next();window.scrollTo({top:0,behavior:'instant'})}
+function backHome(){clearInterval(timer);$('gameScreen').classList.add('hidden');$('homeScreen').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'})}
 function next(){clearInterval(timer);locked=false;round++;$('round').textContent='ROUND '+round;current=pick();if(!current)return;if(mode==='boarding')boarding();if(mode==='speed')speed();if(mode==='reverse')reverse()}
 function choices(correctAnswer,options){return shuffle([correctAnswer,...shuffle(options.filter(x=>x!==correctAnswer)).slice(0,3)])}
 function choiceButtons(list,answer,onDone){let box=document.createElement('div');box.className='choices';list.forEach(v=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;let ok=v===answer;b.classList.add(ok?'correct':'wrong');[...box.children].forEach(x=>{x.disabled=true;if(x.textContent===answer)x.classList.add('correct')});onDone(ok)};box.appendChild(b)});return box}
@@ -109,9 +117,10 @@ function finish(ok,ans,timeout=false){if(done&& !timeout)return;done=true;clearI
 function reverse(){ $('modeTitle').textContent='REVERSE LOOKUP';let d=current.data,airport=current.type==='airport',prompt=airport?d[2]+', '+d[3]:d[1],code=d[0];let c=$('gameContent');c.innerHTML=`<div class="code-display"><div class="eyebrow">TYPE THE EXACT ${airport?'3-LETTER AIRPORT':'2-CHARACTER AIRLINE'} CODE</div><div class="prompt" style="font-size:25px">${prompt}</div><div class="muted">${airport?d[1]:'Airline · '+d[2]}</div></div><input class="answer-input" id="typed" maxlength="${airport?3:2}" autocomplete="off" autocapitalize="characters" placeholder="${airport?'ABC':'AB'}"><div id="reverseFeedback"></div><div id="reverseNext"></div><button class="primary full" id="check">Check answer</button>`;let input=$('typed');function check(){if(locked)return;if(!input.value.trim()){input.focus();return}locked=true;let ok=input.value.trim().toUpperCase()===code;input.disabled=true;$('check').disabled=true;record(ok,current);$('reverseFeedback').appendChild(feedback(ok,code));$('reverseNext').appendChild(advanceButton())}$('check').onclick=check;input.addEventListener('keydown',e=>{if(e.key==='Enter')check()});input.focus()}
 function renderMistakes(){let box=$('mistakes');if(!wrong.length){box.innerHTML='<div class="empty">No mistakes yet. Start practising!</div>';return}box.innerHTML=wrong.slice(0,25).map(x=>`<div class="review-item"><div><b>${x.data[0]} · ${x.data[1]}</b><div class="muted">${x.type==='airport'?x.data[2]+', '+x.data[3]:x.data[2]}</div></div><span class="pill">${x.type}</span></div>`).join('')}
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-['region','category','level'].forEach(id=>$(id).addEventListener('change',()=>{round=0;next()}));
+$('backHome').addEventListener('click',backHome);
+['region','category','level'].forEach(id=>$(id).addEventListener('change',()=>{if(!$('gameScreen').classList.contains('hidden')){round=0;next()}}));
 $('clearMistakes').onclick=()=>{wrong=[];save();renderMistakes()};
-load();stats();renderMistakes();next();
+load();stats();renderMistakes();
 </script>
 </body>
 </html>
